@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">AquaBuddy</string>
+
+    <string-array name="reminder_options">
+        <item>Every 30 Minutes</item>
+        <item>Every 1 Hour</item>
+        <item>Every 2 Hours</item>
+        <item>Every 3 Hours</item>
+    </string-array>
+
+    <string name="welcome_message">Welcome to AquaBuddy</string>
+    <string name="daily_goal_label">Daily Goal:</string>
+</resources>
