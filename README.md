@@ -2,57 +2,61 @@
 
 [![Android CI](https://github.com/eliftrnl/AquaBuddy/actions/workflows/android.yml/badge.svg)](https://github.com/eliftrnl/AquaBuddy/actions/workflows/android.yml)
 
-Günlük su tüketimini kaydeden ve 2000 ml hedefe ne kadar yaklaşıldığını gösteren Android uygulaması. Giriş ve veri saklama için Firebase kullanır.
+[Türkçe](README.tr.md)
 
-## Özellikler
+An Android app that records daily water intake and shows progress towards a 2000 ml goal. It uses Firebase for sign-in and data.
 
-- E-posta ve şifreyle kayıt ve giriş (Firebase Authentication)
-- Su kaydı ekleme ve o günün kayıtlarını listeleme
-- Günlük hedef için ilerleme çubuğu
-- Firebase Realtime Database ile anlık güncelleme
-- Her kullanıcının kendi kayıtlarını görmesi
+![AquaBuddy screens](docs/images/screens.png)
 
-## Teknolojiler
+## Features
 
-- Java 11, Android SDK (en az API 24 / Android 7.0, hedef API 36)
+- Sign-up and sign-in with email and password (Firebase Authentication)
+- Adding water records and listing the records of the day
+- Progress bar for the daily goal
+- Live updates with Firebase Realtime Database
+- Each user sees only their own records
+
+## Built with
+
+- Java 11, Android SDK (min API 24 / Android 7.0, target API 36)
 - Firebase Authentication, Firebase Realtime Database
 - Material Design, RecyclerView
 - Gradle (Kotlin DSL), GitHub Actions
 
-## Çalıştırma
+## Getting started
 
 ```bash
 git clone https://github.com/eliftrnl/AquaBuddy.git
 cd AquaBuddy
 ```
 
-1. [Firebase Console](https://console.firebase.google.com)'da bir proje aç ve `com.bilgi.aquabuddy` paket adıyla Android uygulaması ekle.
-2. E-posta/şifre ile girişi ve Realtime Database'i etkinleştir.
-3. `google-services.json` dosyasını `app/` klasörüne koy. Bu dosya repoya eklenmez.
-4. `AnalysisActivity.java` içindeki veritabanı adresini kendi adresinle değiştir.
-5. `database.rules.json` içindeki kuralları Realtime Database kurallarına yapıştır.
-6. Uygulamayı yükle:
+1. Create a project in the [Firebase Console](https://console.firebase.google.com) and add an Android app with the package name `com.bilgi.aquabuddy`.
+2. Turn on email/password sign-in and Realtime Database.
+3. Put `google-services.json` in the `app/` folder. This file is not in the repository.
+4. Replace the database address in `AnalysisActivity.java` with your own.
+5. Paste the rules from `database.rules.json` into your Realtime Database rules.
+6. Install the app:
 
 ```bash
 ./gradlew installDebug
 ```
 
-## Kod yapısı
+## Code structure
 
-| Sınıf | Görev |
+| Class | Role |
 |---|---|
-| `MainActivity` | Kayıt ve giriş |
-| `InfoActivity` | Bilgi ekranı |
-| `ReminderActivity` | Hatırlatıcı ayar ekranı |
-| `AnalysisActivity` | Su kaydı, liste ve ilerleme çubuğu |
-| `SuKaydi` | Firebase veri modeli |
+| `MainActivity` | Sign-up and sign-in |
+| `InfoActivity` | Information screen |
+| `ReminderActivity` | Reminder settings screen |
+| `AnalysisActivity` | Water records, list and progress bar |
+| `SuKaydi` | Firebase data model |
 
-Kayıtlar `WaterRecords/{kullanıcı}/{tarih}` altında tutulur.
+Records are stored under `WaterRecords/{user}/{date}`.
 
-## Geliştirilecekler
+## Next steps
 
-- Hatırlatıcı ekranında saat ve sıklık seçilebiliyor, ama bildirim gönderimi henüz eklenmedi.
+- The reminder screen lets you choose times and frequency, but notifications are not sent yet.
 
-## Lisans
+## License
 
 [MIT](LICENSE)
