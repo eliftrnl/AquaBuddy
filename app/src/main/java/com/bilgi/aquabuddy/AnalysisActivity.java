@@ -18,13 +18,17 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 
 public class AnalysisActivity extends AppCompatActivity {
 
@@ -42,9 +46,20 @@ public class AnalysisActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_analysis);
 
-        // 1. Firebase and View Binding
+        // Records belong to a user, so this screen requires a signed-in user
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) {
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
+            return;
+        }
+
+        // 1. Firebase and View Binding (WaterRecords/{uid}/{yyyy-MM-dd})
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
         mDatabase = FirebaseDatabase.getInstance("https://aquabuddy-7c1df-default-rtdb.europe-west1.firebasedatabase.app")
-                .getReference("WaterRecords");
+                .getReference("WaterRecords")
+                .child(user.getUid())
+                .child(today);
 
         etWaterAmount = findViewById(R.id.etWaterAmount);
         Button btnAddWater = findViewById(R.id.btnAddWater);
@@ -55,9 +70,7 @@ public class AnalysisActivity extends AppCompatActivity {
         tvDailyGoal = findViewById(R.id.tvDailyGoal);
 
         // 2. User Info and Logout
-        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            tvUserEmail.setText("Account: " + FirebaseAuth.getInstance().getCurrentUser().getEmail());
-        }
+        tvUserEmail.setText("Account: " + user.getEmail());
 
         btnLogout.setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();

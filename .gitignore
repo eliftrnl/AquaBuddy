@@ -4,9 +4,6 @@
 /captures
 .externalNativeBuild
 .cxx
-gradle-wrapper.jar
-gradlew
-gradlew.bat
 
 # IntelliJ IDEA
 *.iml
@@ -38,6 +35,7 @@ local.properties
 *.o
 *.a
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 
 # Firebase
 google-services.json
